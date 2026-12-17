@@ -1,0 +1,1309 @@
+/* ========================================
+   1. GLOBAL STYLES AND THEME VARIABLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+
+    --bg: #faf9f5;
+    --ink: #1b1b1a;
+    --dim: #60615e;
+    --pop: #ff5a24;
+    --line: #dad9d3;
+    --light: #ff9c66;
+    --deep: #be3010;
+}
+
+html[data-theme="Night"] {
+    --bg: #141622;
+    --ink: #fafaff;
+    --dim: #bdbed1;
+    --pop: #9d94ff;
+    --line: #373846;
+    --light: #cec5ff;
+    --deep: #5741c3;
+
+    color-scheme: dark;
+}
+
+html[data-theme="Mint"] {
+    --bg: #ebf8ef;
+    --ink: #102f29;
+    --dim: #415d53;
+    --pop: #03ab83;
+    --line: #bbd7cc;
+    --light: #64edc7;
+    --deep: #00705a;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px Arial, sans-serif;
+    transition: background .4s, color .4s;
+}
+
+a,
+button {
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+    transition: transform .25s, color .25s;
+}
+
+button {
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+a:hover,
+button:hover {
+    transform: translateY(-3px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--pop);
+    outline-offset: 5px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .5;
+    transform: none;
+}
+
+.wrap {
+    width: min(87%, 1180px);
+    margin: auto;
+}
+
+.row,
+nav,
+.actions,
+.bar,
+.pill,
+.themes,
+.social {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.row,
+.bar {
+    justify-content: space-between;
+}
+
+em {
+    color: var(--pop);
+    font-style: normal;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h2 {
+    font-size: clamp(36px, 4.3vw, 64px);
+    letter-spacing: -.065em;
+}
+
+h3 {
+    font-size: clamp(18px, 1.86vw, 26px);
+    letter-spacing: -.045em;
+}
+
+p {
+    font-size: clamp(16px, 1.36vw, 19px);
+    line-height: 1.65;
+    color: var(--dim);
+    margin: 16px 0;
+    max-width: 480px;
+}
+
+section:not(.hero),
+footer {
+    border-top: 1px solid var(--line);
+    padding: 68px 0;
+}
+
+
+/* ========================================
+   2. HEADER AND NAVIGATION
+======================================== */
+
+header {
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--line);
+}
+
+.bar {
+    height: 82px;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 1000;
+    letter-spacing: -3px;
+}
+
+nav {
+    gap: 32px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav a {
+    position: relative;
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    background: var(--pop);
+    border-radius: 50%;
+}
+
+.pill {
+    border-radius: 40px;
+    padding: 13px 22px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 15px;
+    font-weight: bold;
+    gap: 13px;
+    justify-content: center;
+}
+
+.pill b {
+    font-size: 21px;
+    line-height: 1;
+}
+
+#menu {
+    display: none;
+}
+
+#progress {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: var(--pop);
+}
+
+
+/* ========================================
+   3. THEME SELECTOR
+======================================== */
+
+.themes {
+    position: relative;
+    gap: 16px;
+}
+
+#palette {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+}
+
+#palette svg {
+    width: 20px;
+    height: 20px;
+}
+
+#choices {
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: var(--bg);
+    padding: 8px;
+    border-radius: 17px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 24px #0001;
+}
+
+#choices button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 150px;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#choices i {
+    width: 16px;
+    height: 16px;
+    background: var(--color);
+    border-radius: 50%;
+}
+
+#choices [aria-pressed="true"]::after {
+    content: '✓';
+    margin-left: auto;
+}
+
+
+/* ========================================
+   4. HERO SECTION
+======================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: clamp(48px, 6vw, 90px) 0;
+    min-height: min(78vh, 840px);
+}
+
+.hello {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.hello::before {
+    content: '';
+    height: 3px;
+    width: 38px;
+    background: var(--pop);
+}
+
+h1 {
+    font-size: clamp(54px, 8.05vw, 110px);
+    line-height: .94;
+    letter-spacing: -.078em;
+    margin: 20px 0 26px -.05em;
+}
+
+.actions {
+    margin-top: 32px;
+    gap: 26px;
+}
+
+.actions .pill {
+    background: var(--pop);
+    color: #141414;
+    padding: 17px 25px;
+    font-size: 16px;
+}
+
+.social {
+    gap: 18px;
+}
+
+.social a {
+    display: flex;
+}
+
+.social svg {
+    width: 23px;
+    height: 23px;
+}
+
+.social a:hover {
+    color: var(--pop);
+}
+
+
+/* ========================================
+   5. INTERACTIVE CUBE
+======================================== */
+
+.scene {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    background:
+        radial-gradient(
+            circle,
+            var(--line) 1px,
+            transparent 1.3px
+        ) center / 22px 22px;
+}
+
+.scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse,
+            transparent 35%,
+            var(--bg) 72%
+        );
+    pointer-events: none;
+}
+
+#cube {
+    width: 100%;
+    position: relative;
+    overflow: visible;
+    touch-action: pan-y;
+    cursor: grab;
+    transition: transform .28s;
+}
+
+#cube:active {
+    cursor: grabbing;
+}
+
+#pieces {
+    animation: float 6s ease-in-out infinite;
+}
+
+.tile {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+        snap .55s
+        cubic-bezier(.2, .75, .25, 1.28)
+        both;
+}
+
+#shuffle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: 13px monospace;
+    color: var(--dim);
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 30px;
+}
+
+#shuffle:hover {
+    color: var(--ink);
+}
+
+
+/* ========================================
+   6. PROJECTS SECTION
+======================================== */
+
+.row a {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+    margin-top: 38px;
+}
+
+.card {
+    display: block;
+    text-align: left;
+    min-width: 0;
+}
+
+.art {
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 1.42;
+    background: var(--tint);
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+}
+
+.mock {
+    width: 78%;
+    height: 93%;
+    align-self: end;
+    border-radius: 4cqw 4cqw 0 0;
+    transform: translateY(7%) rotate(-5deg);
+    background: #fff;
+    color: #24263a;
+    box-shadow: 0 3cqw 8cqw #13134233;
+    padding: 5cqw;
+    font-size: 3cqw;
+    transition: transform .45s;
+}
+
+.card:hover .mock {
+    transform: rotate(0);
+}
+
+.mock strong {
+    font-size: 5cqw;
+    letter-spacing: -.06em;
+}
+
+.mock b {
+    display: block;
+    font-size: 4cqw;
+    margin: 5cqw 0 3cqw;
+}
+
+.mock div {
+    display: flex;
+    gap: 2cqw;
+    flex-wrap: wrap;
+}
+
+.mock span {
+    flex: 1;
+    background: #eeeefa;
+    padding: 3cqw;
+    border-radius: 2cqw;
+}
+
+.mock span b {
+    margin: 1cqw 0;
+}
+
+.mock .chart {
+    height: 16cqw;
+    margin-top: 3cqw;
+    align-items: end;
+}
+
+.chart i {
+    background: #7772ff;
+    flex: 1;
+    border-radius: 1cqw;
+}
+
+.quiz {
+    background: #211740;
+    color: white;
+    transform: translateY(7%) rotate(5deg);
+}
+
+.quiz span {
+    flex: 40%;
+    background: #423068;
+}
+
+.quiz span:nth-child(2) {
+    background: #ccff6a;
+    color: #222;
+}
+
+.card h3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0 7px;
+}
+
+.card small {
+    color: var(--dim);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   7. PROJECT DETAILS DIALOG
+======================================== */
+
+dialog {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px;
+    width: min(90%, 490px);
+}
+
+dialog::backdrop {
+    background: #17162288;
+    backdrop-filter: blur(5px);
+}
+
+dialog button {
+    float: right;
+    font-size: 24px;
+}
+
+dialog .pill {
+    margin-top: 24px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 40% 60%;
+}
+
+.split p {
+    max-width: 650px;
+    margin: 0 0 16px;
+}
+
+
+/* ========================================
+   8. SKILLS SECTION
+======================================== */
+
+details {
+    border-bottom: 1px solid var(--line);
+}
+
+summary {
+    cursor: pointer;
+    padding: 20px 0;
+    font-weight: bold;
+    font-size: 20px;
+    list-style: none;
+}
+
+summary::after {
+    content: '+';
+    float: right;
+}
+
+details[open] summary::after {
+    content: '−';
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.tags span {
+    border: 1px solid var(--line);
+    font-size: 14px;
+    border-radius: 25px;
+    padding: 9px 14px;
+}
+
+
+/* ========================================
+   9. CONTACT SECTION
+======================================== */
+
+.address {
+    display: inline-block;
+    margin: 26px 0 50px;
+    font-size: clamp(17px, 3vw, 38px);
+    letter-spacing: -.04em;
+    border-bottom: 2px solid var(--pop);
+}
+
+
+/* ========================================
+   10. ANIMATIONS
+======================================== */
+
+@keyframes float {
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+@keyframes snap {
+
+    0% {
+        transform:
+            translate(var(--x), var(--y))
+            scale(.87);
+
+        opacity: .45;
+    }
+
+}
+
+
+/* ========================================
+   11. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 920px) {
+
+    nav {
+        gap: 18px;
+    }
+
+    .wrap {
+        width: 90%;
+    }
+
+    .actions {
+        gap: 16px;
+    }
+
+    .cards {
+        gap: 14px;
+    }
+
+    .social {
+        gap: 13px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .bar {
+        height: 68px;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    #menu {
+        display: block;
+        font-size: 24px;
+    }
+
+    .themes {
+        gap: 12px;
+    }
+
+    .themes .pill {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        inset: 68px 0 auto;
+        background: var(--bg);
+        padding: 25px 5%;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero,
+    .split,
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero {
+        padding: 48px 0 32px;
+    }
+
+    .intro {
+        margin: auto;
+        width: min(100%, 490px);
+    }
+
+    h1 {
+        font-size: min(16.8vw, 90px);
+    }
+
+    .hello {
+        font-size: 18px;
+    }
+
+    .scene {
+        max-width: 440px;
+        margin: auto;
+    }
+
+    .actions .pill {
+        padding: 15px 17px;
+        font-size: 14px;
+    }
+
+    .social svg {
+        width: 21px;
+    }
+
+    .row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    section:not(.hero),
+    footer {
+        padding: 44px 0;
+    }
+
+    .cards {
+        margin-top: 24px;
+    }
+
+    .card h3 {
+        font-size: 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+/* ========================================
+   12. PROJECT FILTERS AND CONTACT ACTIONS
+======================================== */
+
+.filters,
+.contactline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filters {
+    margin-top: 28px;
+}
+
+.filters button,
+#copy {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 11px 17px;
+    font: 600 14px Arial;
+    min-height: 44px;
+}
+
+.filters [aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+}
+
+.cards {
+    margin-top: 22px;
+}
+
+.contactline {
+    margin: 26px 0 48px;
+    gap: 16px;
+}
+
+.contactline .address {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#copy {
+    font-size: 14px;
+}
+
+#copyStatus {
+    font-size: 14px;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.card {
+    animation: appear .32s ease-out;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+}
+
+
+/* ========================================
+   13. TABLET RESPONSIVENESS
+======================================== */
+
+@media (min-width: 761px) and (max-width: 1050px) {
+
+    nav {
+        gap: 14px;
+        font-size: 14px;
+    }
+
+    .bar {
+        gap: 10px;
+    }
+
+    .themes {
+        gap: 8px;
+    }
+
+    .themes .pill {
+        padding: 12px 14px;
+    }
+
+    .wrap {
+        width: 92%;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 72px 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ========================================
+   14. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 760px) {
+
+    .wrap {
+        width: min(90%, 540px);
+    }
+
+    nav {
+        padding: 12px 5% 18px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    nav.show {
+        display: grid;
+    }
+
+    nav a {
+        display: grid;
+        place-items: center;
+        min-height: 46px;
+        border-radius: 14px;
+
+        background:
+            color-mix(
+                in srgb,
+                var(--ink) 4%,
+                var(--bg)
+            );
+    }
+
+    nav a.active {
+        background: var(--ink);
+        color: var(--bg);
+    }
+
+    nav a.active::after {
+        display: none;
+    }
+
+    #menu,
+    .social a {
+        min-width: 36px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #menu {
+        display: grid;
+    }
+
+    .social {
+        gap: 2px;
+    }
+
+    .actions {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        gap: 12px;
+        padding-top: 38px;
+    }
+
+    .scene {
+        max-width: 355px;
+    }
+
+    .intro p {
+        margin: 12px 0;
+    }
+
+    .actions {
+        margin-top: 18px;
+    }
+
+    h1 {
+        margin: 15px 0 20px;
+    }
+
+    #choices {
+        right: 4px;
+    }
+
+    #palette {
+        min-height: 44px;
+    }
+
+    #shuffle {
+        min-height: 44px;
+    }
+
+    .filters {
+        gap: 6px;
+    }
+
+    .filters button {
+        padding: 10px 14px;
+    }
+
+    dialog {
+        padding: 22px;
+    }
+
+    dialog button {
+        min-width: 38px;
+        min-height: 44px;
+    }
+
+    .cards {
+        gap: 32px;
+    }
+
+    .card h3 {
+        margin: 13px 0 6px;
+    }
+
+}
+
+@media (max-width: 370px) {
+
+    .themes {
+        gap: 6px;
+    }
+
+    .themes .pill {
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .bar {
+        gap: 5px;
+    }
+
+    .actions {
+        gap: 6px;
+    }
+
+    .actions .pill {
+        padding: 13px;
+        gap: 7px;
+    }
+
+}
+
+
+/* ========================================
+   15. INTERACTIVE ABOUT ME SECTION
+======================================== */
+
+#about {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: 4%;
+}
+
+.chapters {
+    display: grid;
+    margin-top: 30px;
+    position: relative;
+    gap: 6px;
+}
+
+.chapters::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 25px;
+    bottom: 25px;
+    width: 2px;
+    background: var(--line);
+}
+
+.chapters button {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-weight: 600;
+    font-size: 18px;
+    position: relative;
+    padding: 7px 0;
+    color: var(--dim);
+}
+
+.chapters b,
+.story-foot button {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font: 14px monospace;
+    transition: background .25s;
+}
+
+.chapters [aria-selected="true"] {
+    color: var(--ink);
+}
+
+.chapters [aria-selected="true"] b,
+.story-foot button:hover {
+    background: var(--pop);
+    color: #111;
+    border-color: var(--pop);
+}
+
+.story {
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    background:
+        color-mix(
+            in srgb,
+            var(--ink) 2%,
+            var(--bg)
+        );
+
+    padding: clamp(18px, 3vw, 40px);
+}
+
+.pages {
+    touch-action: pan-y pinch-zoom;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.pages article {
+    grid-area: 1 / 1;
+}
+
+.pages article[hidden] {
+    display: block !important;
+    visibility: hidden;
+    animation: none !important;
+}
+
+.pages article[hidden] * {
+    animation: none !important;
+}
+
+.pages article {
+    animation: appear .35s ease-out;
+}
+
+.pages article:focus-visible {
+    outline-offset: 2px;
+}
+
+.pages p {
+    max-width: none;
+    margin: 12px 0 22px;
+    font-size: clamp(16px, 1.3vw, 18px);
+}
+
+.pathway {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.pathway::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 16.66%;
+    right: 16.66%;
+    border-top: 2px dashed var(--pop);
+    transform-origin: left;
+    animation: route .7s ease-out;
+}
+
+@keyframes route {
+
+    from {
+        transform: scaleX(0);
+    }
+
+}
+
+.pathway div {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    animation: appear .3s both;
+}
+
+.pathway div:nth-child(2) {
+    animation-delay: .16s;
+}
+
+.pathway div:last-child {
+    animation-delay: .32s;
+}
+
+.pathway svg {
+    width: 56px;
+    height: 56px;
+    padding: 12px;
+    border-radius: 17px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pathway div:last-child svg {
+    background: var(--pop);
+    color: #101010;
+}
+
+.story-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+.story-foot span {
+    margin-right: auto;
+    font: 13px monospace;
+    color: var(--dim);
+}
+
+.story-foot button {
+    font: 22px Arial;
+    width: 44px;
+    height: 44px;
+}
+
+
+/* About Section - Mobile Design */
+
+@media (max-width: 760px) {
+
+    #about {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .chapters {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 18px;
+    }
+
+    .chapters::before {
+        left: 16.66%;
+        right: 16.66%;
+        height: 2px;
+        width: auto;
+        top: 26px;
+    }
+
+    .chapters button {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .pathway div {
+        font-size: 12px;
+        align-content: start;
+    }
+
+    .pathway {
+        margin: 4px -9px 22px;
+    }
+
+    .pages h3 {
+        font-size: 22px;
+    }
+
+    .story-foot span {
+        font-size: 12px;
+    }
+
+}
+/* Fix Paper Theme */
+
+html[data-theme="Paper"],
+html[data-theme="Paper"] body,
+html[data-theme="Paper"] #root,
+html[data-theme="Paper"] #root header,
+html[data-theme="Paper"] #root main,
+html[data-theme="Paper"] #root #home {
+    color-scheme: light;
+
+    --bg: #faf9f5 !important;
+    --portfolio-bg: #faf9f5 !important;
+
+    background: #faf9f5 !important;
+    color: #1b1b1a !important;
+}
